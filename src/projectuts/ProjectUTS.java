@@ -19,7 +19,7 @@ public class ProjectUTS {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         DecimalFormat  rupiah = new DecimalFormat("#,###.##");
-        String nama_paket,nama_pelanggan,jenispaketwisata = null,diskon,jawaban;
+        String nama_paket,nama_pelanggan,jenispaketwisata = null,diskon="0%",jawaban;
         double harga_paket = 0, subtotal, hargadiskon,rata_perorang, biaya_admin;
         int jumlah_wisatawan;
         char pilihan,jenis;
@@ -53,7 +53,7 @@ public class ProjectUTS {
                 break;
             default:
                 System.out.println("Pilihan tidak valid");
-                break;
+                continue;
             }
             
             System.out.print("Pilih jenis paket (R = Reguler, V = VIP)  : ");
@@ -69,13 +69,13 @@ public class ProjectUTS {
             case 'V':
             case 'v':
                 jenispaketwisata = "VIP";
-                harga_paket *= 1.5; // harga VIP 50% lebih mahal
+                harga_paket *= 1.5;
                 System.out.println("Jenis Paket VIP Harga Rp."+rupiah.format(harga_paket));
                 break;
 
             default:
                 System.out.println("Jenis Paket tidak valid pilih sesuai ketentuan");
-                break;
+                continue;
             }
             
             System.out.print("Masukan jumlah wisatawan   :   ");
@@ -85,15 +85,14 @@ public class ProjectUTS {
                 System.out.println("Jumlah wisatawan tidak boleh 0");
                 System.out.print("Masukan jumlah wisatawan   :   ");
                 jumlah_wisatawan = input.nextInt();
-                break;
             }
             
             subtotal = harga_paket*jumlah_wisatawan;
             rombonganbesar = (jumlah_wisatawan >=20);
            
-            input.nextLine();
-
-            while (true) {
+               input.nextLine();
+               
+               while(true){
                 System.out.print("Konfirmasi pesanan? (iya/tidak) : ");
                 jawaban = input.nextLine().toLowerCase();
 
@@ -103,15 +102,21 @@ public class ProjectUTS {
                     break;
                 }
 
-                if (jawaban.equals("tidak")) {
+                else if (jawaban.equals("tidak")) {
                     konfirmasi = false;
                     System.out.println("Pesanan dibatalkan");
-                    continue;
+                    break;
                 }   
                 System.out.println("Jawaban hanya 'iya' atau 'tidak'.");
-            }
+               }
+               
+               if(!konfirmasi){
+                   continue;
+               }
+                
             
-             if ((jumlah_wisatawan>=5 && jenispaketwisata == "VIP")||jumlah_wisatawan >= 25)
+            
+             if ((jumlah_wisatawan>=5 && "VIP".equals(jenispaketwisata))||jumlah_wisatawan >= 25)
             {
                 double potongan = subtotal*0.2;
                 hargadiskon = subtotal-potongan;
